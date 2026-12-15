@@ -480,6 +480,19 @@
     font-size: 2rem;
   }
 
+  .location__info .btn,
+  .details__actions .btn {
+    min-width: 0;
+    padding-inline: 0.7rem;
+    white-space: normal;
+  }
+
+  .location__info .btn {
+    max-width: 100%;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
   .brand__sub {
     display: none;
   }
