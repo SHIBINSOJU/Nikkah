@@ -161,8 +161,9 @@ body {
 }
 .couple { gap: clamp(1rem, 5vw, 5rem); max-width: 980px; margin-inline: auto; }
 .couple__person { min-width: 0; }
-.couple__medallion { display: grid; place-items: center; width: clamp(88px, 12vw, 132px); height: clamp(110px, 15vw, 164px); border-radius: 48% 48% 0 0; border: 1px solid #b39a69; background: linear-gradient(155deg, #eee8d8, #f8f6f0); }
-.couple__medallion .crest { width: 54%; margin-inline: auto; color: #92794b; }
+.couple__medallion { display: grid; place-items: center; width: clamp(88px, 12vw, 132px); height: clamp(88px, 12vw, 132px); border-radius: 50%; border: 1px solid #b39a69; background: linear-gradient(155deg, #eee8d8, #f8f6f0); }
+.couple__medallion .crest { display: none; }
+.couple__medallion::after { content: ""; width: 14%; aspect-ratio: 1; border: 1px solid #92794b; transform: rotate(45deg); }
 .couple__role { color: #817250; }
 .couple__name { font-size: clamp(1.9rem, 4.5vw, 3.4rem); letter-spacing: -.035em; }
 .couple__arabic { color: #8d7547; }
@@ -293,7 +294,7 @@ body {
   .couple { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .35rem; }
   .couple__person { padding-inline: .15rem; }
   .couple__person--groom, .couple__person--bride { justify-self: stretch; text-align: center; }
-  .couple__person .couple__medallion { width: clamp(64px, 18vw, 80px); height: clamp(80px, 22vw, 100px); margin-inline: auto; }
+  .couple__person .couple__medallion { width: clamp(64px, 18vw, 80px); height: clamp(64px, 18vw, 80px); margin-inline: auto; }
   .couple__join { width: 2rem; flex: 0 0 2rem; }
   .couple__join-ring { width: 2rem; height: 2rem; }
   .details { gap: 0; }
@@ -313,22 +314,137 @@ body {
   .location__region { max-width: 100%; text-wrap: balance; overflow-wrap: anywhere; }
 }
 
-@media (max-width: 899px) {
-  .opening__arch,
-  .hero__arch {
-    display: none;
+.opening__arch,
+.hero__arch {
+  display: none;
+}
+
+.opening__crest {
+  display: none;
+}
+
+.hero__frame {
+  border: 1px solid rgba(213, 197, 165, .65);
+}
+
+.hero__frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(213, 197, 165, .42);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) and (max-height: 900px) {
+  .opening__stage {
+    padding-block: 0.75rem;
   }
 
-  .hero__frame {
-    border: 1px solid rgba(213, 197, 165, .65);
+  .opening__frame {
+    min-height: 0;
+    padding: 1.25rem 3rem;
   }
 
-  .hero__frame::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(213, 197, 165, .42);
-    pointer-events: none;
+  .opening__content {
+    padding-block: 0.5rem;
+  }
+
+  .opening__bismillah {
+    font-size: 2rem;
+    line-height: 1.35;
+  }
+
+  .opening__meaning {
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .opening__names {
+    margin-top: 0.45rem;
+    font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+    line-height: 0.97;
+  }
+
+  .opening__names-ar {
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  .opening__meta {
+    margin-top: 0.75rem;
+  }
+
+  .btn--open {
+    min-height: 48px;
+    margin-top: 0.8rem;
+    padding-block: 0.8rem;
+  }
+
+  .opening__skip {
+    min-height: 38px;
+    margin-top: 0.2rem;
+    padding-block: 0.35rem;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .opening__stage {
+    padding-block: 0.5rem;
+  }
+
+  .opening__frame {
+    min-height: 0;
+    padding-block: 0.65rem;
+  }
+
+  .opening__content {
+    padding-block: 0.25rem;
+  }
+
+  .opening__bismillah {
+    font-size: 1.55rem;
+    line-height: 1.35;
+  }
+
+  .opening__meaning {
+    margin-top: 0.15rem;
+    font-size: 0.62rem;
+    line-height: 1.45;
+  }
+
+  .opening__content > .divider {
+    margin-block: 0.45rem;
+  }
+
+  .opening__names {
+    margin-top: 0.35rem;
+    font-size: 1.9rem;
+    line-height: 0.95;
+  }
+
+  .opening__names-ar {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .opening__meta {
+    margin-top: 0.4rem;
+  }
+
+  .btn--open {
+    min-height: 44px;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.67rem;
+  }
+
+  .opening__skip {
+    min-height: 36px;
+    margin-top: 0.15rem;
+    padding-block: 0.3rem;
   }
 }
 

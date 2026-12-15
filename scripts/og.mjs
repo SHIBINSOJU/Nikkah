@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 import { invitation } from "../src/config.js";
 import { buildInviteContext } from "../src/lib/derive.js";
-import { arch, divider } from "../src/components/ornaments.js";
+import { divider } from "../src/components/ornaments.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -56,16 +56,11 @@ const ogCss = `
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden}
 body{display:grid;place-items:center;background:var(--soft);font-family:"Manrope",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.card{position:relative;width:1200px;height:630px;display:grid;place-items:center;background:
+.card{position:relative;width:1200px;height:630px;display:grid;place-items:center;border:1px solid var(--line);box-shadow:inset 0 0 0 8px rgba(255,255,255,.24);background:
   radial-gradient(ellipse 62% 78% at 50% 34%,#fffefc 0%,rgba(255,254,252,.78) 46%,rgba(248,246,241,0) 78%),
   linear-gradient(180deg,#fffefc,#f2eee6)}
 .pattern{position:absolute;inset:0;background-image:${pattern};background-size:150px;opacity:.5;
   -webkit-mask-image:radial-gradient(ellipse 70% 74% at 50% 46%,#000 6%,rgba(0,0,0,.35) 62%,transparent 84%)}
-.arch{position:absolute;inset:8px 150px -60px;color:var(--accent)}
-.arch path{vector-effect:non-scaling-stroke;fill:none}
-.arch .arch__wash{fill:url(#arch-wash-og);stroke:none}
-.arch .arch__outer{stroke:rgba(185,164,119,.7);stroke-width:1.3}
-.arch .arch__inner{stroke:rgba(213,197,165,.62);stroke-width:.95}
 .inner{position:relative;text-align:center;transform:translateY(14px)}
 .bismillah{font-family:"Amiri",serif;font-size:38px;line-height:1.85;color:var(--ink)}
 .meaning{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:2px}
@@ -83,7 +78,6 @@ body{display:grid;place-items:center;background:var(--soft);font-family:"Manrope
 const ogHtml = shell(
   `<div class="card">
     <div class="pattern"></div>
-    ${arch("arch", "og")}
     <div class="inner">
       <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="meaning">In the name of Allah, the Most Gracious, the Most Merciful</p>
