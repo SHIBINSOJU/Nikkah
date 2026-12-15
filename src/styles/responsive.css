@@ -477,7 +477,7 @@
 
 @media (max-width: 359px) {
   .section--location .location__city {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 
   .location__info .btn,

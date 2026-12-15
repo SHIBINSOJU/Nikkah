@@ -661,6 +661,7 @@ html.js .opening.is-gone {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  container-type: inline-size;
   aspect-ratio: 5 / 4;
   padding: clamp(1.75rem, 5vw, 2.75rem);
   overflow: hidden;

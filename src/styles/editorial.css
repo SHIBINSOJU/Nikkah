@@ -247,7 +247,7 @@ body {
 .location__pattern { opacity: .12; background-size: 120px; }
 .location__ring { border-color: rgba(221,203,159,.68); }
 .location__ring::after { border-color: rgba(221,203,159,.38); }
-.location__city { color: #f8f2e5; font-size: clamp(2.6rem, 6vw, 5rem); }
+.location__city { width: min(70cqi, 15rem); color: #f8f2e5; font-size: clamp(1.8rem, 10cqi, 2.8rem); text-wrap: nowrap; }
 .location__region { color: rgba(248,242,229,.76); }
 .location__info { padding-block: 1rem; }
 .location__info .eyebrow { color: #7d714f; }
