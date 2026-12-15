@@ -88,6 +88,7 @@ export function header(c) {
     .join("");
 
   return `<header class="site-header" data-header>
+    <span class="reading-progress" data-reading-progress aria-hidden="true"></span>
     <div class="site-header__inner">
       <a class="brand" href="#top" aria-label="${e(c.groom.name)} and ${e(c.bride.name)} — back to top">
         <span class="brand__mark" aria-hidden="true">

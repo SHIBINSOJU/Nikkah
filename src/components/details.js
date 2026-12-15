@@ -32,20 +32,20 @@ export function details(c, ctx) {
         <div class="details__item reveal reveal--left">
           <span class="details__icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
           <p class="details__label">Date</p>
-          <p class="details__value">${e(ctx.when.weekday)},<br>${e(ctx.when.shortDate)}</p>
+          <p class="details__value"><span>${e(ctx.when.weekday)},</span><br><span>${e(ctx.when.shortDate)}</span></p>
         </div>
 
         <div class="details__item reveal reveal--up reveal-delay-1">
           <span class="details__icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
           <p class="details__label">Time</p>
-          <p class="details__value">${e(ctx.when.time12)} ${e(c.event.timezoneLabel)}</p>
+          <p class="details__value"><span>${e(ctx.when.time12)} ${e(c.event.timezoneLabel)}</span></p>
           <p class="details__sub">${e(c.event.timezoneName || c.event.timezone)}</p>
         </div>
 
         <div class="details__item reveal reveal--right reveal-delay-2">
           <span class="details__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
           <p class="details__label">Venue</p>
-          <p class="details__value">${e(c.venue.name)}</p>
+          <p class="details__value"><span>${e(c.venue.name)}</span></p>
           <p class="details__sub">${e(venueLine)}</p>
         </div>
       </div>

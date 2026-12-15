@@ -30,6 +30,7 @@ const STYLE_ORDER = [
   "components.css",
   "animations.css",
   "responsive.css",
+  "editorial.css",
 ];
 
 function copyDir(from, to) {

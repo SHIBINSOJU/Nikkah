@@ -8,6 +8,25 @@
   var docEl = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ── Reading progress ────────────────────────────────────────────────── */
+  var progressBar = document.querySelector("[data-reading-progress]");
+  if (progressBar) {
+    var progressQueued = false;
+    function updateReadingProgress() {
+      if (progressQueued) return;
+      progressQueued = true;
+      window.requestAnimationFrame(function () {
+        var scrollable = docEl.scrollHeight - window.innerHeight;
+        var progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+        progressBar.style.transform = "scaleX(" + Math.max(0, Math.min(1, progress)) + ")";
+        progressQueued = false;
+      });
+    }
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    window.addEventListener("resize", updateReadingProgress, { passive: true });
+    updateReadingProgress();
+  }
+
   var payload = {};
   try {
     var dataEl = document.getElementById("invitation-data");
@@ -22,6 +41,123 @@
 
   function $$(selector, scope) {
     return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+  }
+
+  /* ── Editorial text choreography ─────────────────────────────────────── */
+
+  function splitWordsForMotion(element, characters) {
+    if (element.dataset.motionReady || element.children.length) return;
+    var original = element.textContent.trim();
+    if (!original) return;
+    element.dataset.motionReady = "true";
+    element.classList.add("text-motion");
+
+    var accessible = document.createElement("span");
+    accessible.className = "sr-only";
+    accessible.textContent = original;
+    var visual = document.createElement("span");
+    visual.className = "text-visual";
+    visual.setAttribute("aria-hidden", "true");
+
+    if (characters) {
+      Array.from(original).forEach(function (character, index) {
+        var char = document.createElement("span");
+        char.className = "text-char";
+        char.style.setProperty("--char-index", Math.min(index, 32));
+        char.style.setProperty("--word-delay", Math.min(index * 10, 360) + "ms");
+        char.textContent = character === " " ? "\u00a0" : character;
+        visual.appendChild(char);
+      });
+    } else {
+      var sentences = original.match(/[^.!?؟。]+[.!?؟。]*\s*/gu) || [original];
+      sentences.forEach(function (sentence, sentenceIndex) {
+        var unit = document.createElement("span");
+        unit.className = "text-sentence";
+        unit.style.setProperty("--unit-delay", Math.min(sentenceIndex * 120, 320) + "ms");
+        var words = sentence.match(/\S+|\s+/gu) || [sentence];
+        var wordIndex = 0;
+        words.forEach(function (word) {
+          if (/^\s+$/u.test(word)) {
+            unit.appendChild(document.createTextNode(word));
+            return;
+          }
+          var token = document.createElement("span");
+          token.className = "text-word";
+          token.style.setProperty("--word-delay", Math.min(wordIndex * 12, 220) + "ms");
+          wordIndex += 1;
+          token.textContent = word;
+          unit.appendChild(token);
+        });
+        visual.appendChild(unit);
+      });
+    }
+    element.textContent = "";
+    element.append(accessible, visual);
+  }
+
+  function prepareMotionText() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var characterTargets = $$(".opening__name, .hero__name, .couple__name, .section__title");
+    characterTargets.forEach(function (item) { splitWordsForMotion(item, true); });
+
+    var wordTargets = $("#message") ? $$("#message p, .hero__bismillah, .hero__subtitle, .couple__arabic, .couple__note, .family__name, .details__value > span, .details__sub, .countdown__footnote, .location__city, .location__region, .location__venue, .location__address, .guest-notes__item > span:last-child, .blessing__arabic, .blessing__translation, .blessing__family, .site-footer__meta") : [];
+    wordTargets.forEach(function (item) {
+      if (!item.classList.contains("sr-only") && !item.matches("[aria-hidden='true']")) splitWordsForMotion(item, false);
+    });
+
+    document.body.classList.add("text-motion-ready");
+  }
+
+  function startTextMotion() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    prepareMotionText();
+    var pending = $$(".text-motion");
+    if (!pending.length) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-text-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.04, rootMargin: "0px 0px -3% 0px" });
+    pending.forEach(function (item) { observer.observe(item); });
+  }
+
+  function startChapterMotion() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var chapters = $$("main > section, .site-footer");
+    var navLinks = $$(".site-nav__link");
+    var chapterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("story-active", entry.isIntersecting);
+        if (!entry.isIntersecting || !entry.target.id) return;
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("href") === "#" + entry.target.id) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }, { threshold: 0.12, rootMargin: "-12% 0px -22% 0px" });
+    chapters.forEach(function (chapter) { chapterObserver.observe(chapter); });
+  }
+
+  function startMagneticButtons() {
+    if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    $$(".btn--primary, .btn--open, .btn--soft").forEach(function (button) {
+      button.addEventListener("pointermove", function (event) {
+        var rect = button.getBoundingClientRect();
+        var x = (event.clientX - rect.left - rect.width / 2) * 0.08;
+        var y = (event.clientY - rect.top - rect.height / 2) * 0.08;
+        button.style.setProperty("--mag-x", x.toFixed(1) + "px");
+        button.style.setProperty("--mag-y", y.toFixed(1) + "px");
+      }, { passive: true });
+      button.addEventListener("pointerleave", function () {
+        button.style.setProperty("--mag-x", "0px");
+        button.style.setProperty("--mag-y", "0px");
+      }, { passive: true });
+    });
   }
 
   /* ── Guest name (?to=Family+Name) & RSVP links ────────────────────────── */
@@ -71,6 +207,12 @@
   /* ── Opening curtain ──────────────────────────────────────────────────── */
 
   var opening = $("[data-opening]");
+  if (opening && !reduceMotion && "IntersectionObserver" in window) {
+    $$(".opening__name", opening).forEach(function (item) { splitWordsForMotion(item, true); });
+    var openingArabic = $(".opening__bismillah", opening);
+    if (openingArabic) splitWordsForMotion(openingArabic, false);
+    document.body.classList.add("text-motion-ready");
+  }
   var opened = false;
 
   function finishOpening() {
@@ -80,6 +222,8 @@
     opening.setAttribute("inert", "");
     docEl.classList.remove("opening-open");
     docEl.classList.add("is-open");
+    var hero = $(".hero");
+    if (hero) hero.classList.add("is-awake");
 
     var heading = document.getElementById("hero-title");
     if (heading) {
@@ -108,6 +252,8 @@
     opening.setAttribute("inert", "");
     docEl.classList.remove("opening-open");
     docEl.classList.add("is-open");
+    var hero = $(".hero");
+    if (hero) hero.classList.add("is-awake");
     startReveals();
   }
 
@@ -163,6 +309,8 @@
   function startReveals() {
     if (revealStarted) return;
     revealStarted = true;
+    startTextMotion();
+    startChapterMotion();
 
     var items = $$(".reveal");
     if (!items.length) return;
@@ -193,6 +341,7 @@
   }
 
   if (!opening) startReveals();
+  startMagneticButtons();
 
   /* ── Countdown ────────────────────────────────────────────────────────── */
 
