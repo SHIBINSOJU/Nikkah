@@ -52,7 +52,7 @@ export const invitation = {
     title: "Nikkah Ceremony",
     label: "Nikkah Invitation",
     date: "2027-01-24",
-    time: "11:00",
+    time: "10:30",
     timezone: "Asia/Kolkata",
     timezoneLabel: "IST",
     timezoneName: "Indian Standard Time",
@@ -70,7 +70,7 @@ export const invitation = {
     country: "India",
     // Paste the exact Google Maps link here when it is confirmed.
     // While empty, the location button stays disabled and a gentle note is shown.
-    mapsUrl: "",
+    mapsUrl: "https://maps.app.goo.gl/KW8R6cqZb8FRaKYn8",
   },
 
   /* ── Invitation copy ────────────────────────────────────────────────────── */
