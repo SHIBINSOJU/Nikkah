@@ -60,13 +60,24 @@
     visual.setAttribute("aria-hidden", "true");
 
     if (characters) {
-      Array.from(original).forEach(function (character, index) {
-        var char = document.createElement("span");
-        char.className = "text-char";
-        char.style.setProperty("--char-index", Math.min(index, 32));
-        char.style.setProperty("--word-delay", Math.min(index * 10, 360) + "ms");
-        char.textContent = character === " " ? "\u00a0" : character;
-        visual.appendChild(char);
+      var characterIndex = 0;
+      (original.match(/\S+|\s+/gu) || [original]).forEach(function (part) {
+        if (/^\s+$/u.test(part)) {
+          visual.appendChild(document.createTextNode(part));
+          return;
+        }
+        var word = document.createElement("span");
+        word.className = "text-char-word";
+        Array.from(part).forEach(function (character) {
+          var char = document.createElement("span");
+          char.className = "text-char";
+          char.style.setProperty("--char-index", Math.min(characterIndex, 32));
+          char.style.setProperty("--word-delay", Math.min(characterIndex * 10, 360) + "ms");
+          char.textContent = character;
+          word.appendChild(char);
+          characterIndex += 1;
+        });
+        visual.appendChild(word);
       });
     } else {
       var sentences = original.match(/[^.!?؟。]+[.!?؟。]*\s*/gu) || [original];
@@ -598,6 +609,36 @@
     };
     paintHeader();
     window.addEventListener("scroll", paintHeader, { passive: true });
+  }
+
+  var navToggle = $("[data-nav-toggle]");
+  var siteNav = $("[data-site-nav]");
+  if (header && navToggle && siteNav) {
+    function setMenuOpen(open) {
+      header.classList.toggle("is-menu-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close invitation menu" : "Open invitation menu");
+    }
+    navToggle.addEventListener("click", function () {
+      var open = navToggle.getAttribute("aria-expanded") !== "true";
+      setMenuOpen(open);
+      if (open) {
+        var firstLink = $("a[href]", siteNav);
+        if (firstLink) firstLink.focus({ preventScroll: true });
+      }
+    });
+    $$("a[href^='#']", siteNav).forEach(function (link) {
+      link.addEventListener("click", function () { setMenuOpen(false); });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || navToggle.getAttribute("aria-expanded") !== "true") return;
+      setMenuOpen(false);
+      navToggle.focus({ preventScroll: true });
+    });
+    document.addEventListener("click", function (event) {
+      if (header.contains(event.target)) return;
+      if (navToggle.getAttribute("aria-expanded") === "true") setMenuOpen(false);
+    }, { passive: true });
   }
 
   (function activeNav() {
