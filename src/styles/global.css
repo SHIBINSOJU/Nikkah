@@ -500,6 +500,9 @@ h4 {
   letter-spacing: normal;
   direction: rtl;
   unicode-bidi: isolate;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 /* ── Header ─────────────────────────────────────────────────────────────── */

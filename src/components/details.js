@@ -139,7 +139,7 @@ export function location(c) {
       </header>
 
       <div class="location">
-        <div class="location__visual reveal reveal--left" aria-hidden="true">
+        <div class="location__visual reveal reveal--left">
           <div class="location__pattern"></div>
           <div class="location__ring"></div>
           <p class="location__city">${e(c.venue.city)}</p>
@@ -149,10 +149,6 @@ export function location(c) {
         <div class="location__info reveal reveal--right reveal-delay-1">
           <p class="eyebrow">The Venue</p>
           <h3 class="location__venue">${e(c.venue.name)}</h3>
-          <p class="location__address">${[c.venue.city, c.venue.district, c.venue.state, c.venue.country]
-            .filter(Boolean)
-            .map(e)
-            .join(", ")}</p>
           ${action}
         </div>
       </div>

@@ -15,21 +15,21 @@ export const invitation = {
   /* ── Site / SEO ─────────────────────────────────────────────────────────── */
   site: {
     url: "https://nikkah.shotdevs.space",
-    title: "Shibil Hussain MK & Hiba Thesni | Nikkah Invitation",
+    title: "Shibil & Hiba | Nikkah Invitation",
     description:
-      "With the blessings of Almighty Allah, you are invited to celebrate the blessed Nikkah of Shibil Hussain MK and Hiba Thesni on 24 January 2027.",
+      "With the blessings of Almighty Allah, you are invited to celebrate the blessed Nikkah of Shibil and Hiba on 24 January 2027.",
     themeColor: "#F8F7F5",
     ogImage: "/og-image.png",
     locale: "en_IN",
     keywords:
-      "Nikkah invitation, Islamic wedding invitation, Shibil Hussain MK, Hiba Thesni, Kondotty, Malappuram, Kerala, Nikkah 2027",
+      "Nikkah invitation, Islamic wedding invitation, Shibil, Hiba, Kondotty, Malappuram, Kerala, Nikkah 2027",
   },
 
   /* ── Couple ─────────────────────────────────────────────────────────────── */
   groom: {
-    name: "Shibil Hussain MK",
+    name: "Shibil",
     shortName: "Shibil",
-    arabicName: "شبل حسين إم كي",
+    arabicName: "شبل",
     father: "Sulfikar Ali",
     mother: "Sunitha P P",
     // Optional portrait, e.g. "/assets/groom.jpg". Leave empty to keep the
@@ -38,9 +38,9 @@ export const invitation = {
   },
 
   bride: {
-    name: "Hiba Thesni",
+    name: "Hiba",
     shortName: "Hiba",
-    arabicName: "هبة تسني",
+    arabicName: "هبة",
     // Not provided yet — empty values are hidden from the public page.
     father: "",
     mother: "",
@@ -75,7 +75,7 @@ export const invitation = {
 
   /* ── Invitation copy ────────────────────────────────────────────────────── */
   invitation: {
-    from: "The Family of Shibil Hussain MK",
+    from: "The Family of Shibil",
     fromLabel: "Groom’s Family",
     language: "en",
     heroSubtitle: "Two hearts united in faith, grace, and lifelong devotion.",
@@ -137,7 +137,7 @@ export const invitation = {
     english:
       "May Allah bless you both, shower His blessings upon you, and unite you in goodness.",
     closingLabel: "With love and prayers",
-    closingName: "The Family of Shibil Hussain MK",
+    closingName: "The Family of Shibil",
   },
 
   /* ── Sharing ────────────────────────────────────────────────────────────── */

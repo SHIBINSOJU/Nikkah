@@ -113,6 +113,8 @@ body {
   letter-spacing: -.055em;
   line-height: .97;
 }
+/* The heading receives programmatic focus when the opening closes. */
+.hero__names:focus { outline: none; }
 .hero__name { text-wrap: balance; }
 .hero__amp { margin-block: .55rem .7rem; }
 .hero__amp-mark { font-size: clamp(1.75rem, 5vw, 3.1rem); }
@@ -159,8 +161,8 @@ body {
 }
 .couple { gap: clamp(1rem, 5vw, 5rem); max-width: 980px; margin-inline: auto; }
 .couple__person { min-width: 0; }
-.couple__medallion { width: clamp(88px, 12vw, 132px); height: clamp(110px, 15vw, 164px); border-radius: 48% 48% 0 0; border: 1px solid #b39a69; background: linear-gradient(155deg, #eee8d8, #f8f6f0); }
-.couple__medallion .crest { width: 54%; color: #92794b; }
+.couple__medallion { display: grid; place-items: center; width: clamp(88px, 12vw, 132px); height: clamp(110px, 15vw, 164px); border-radius: 48% 48% 0 0; border: 1px solid #b39a69; background: linear-gradient(155deg, #eee8d8, #f8f6f0); }
+.couple__medallion .crest { width: 54%; margin-inline: auto; color: #92794b; }
 .couple__role { color: #817250; }
 .couple__name { font-size: clamp(1.9rem, 4.5vw, 3.4rem); letter-spacing: -.035em; }
 .couple__arabic { color: #8d7547; }
@@ -288,7 +290,10 @@ body {
   .hero__meta { max-width: 22rem; row-gap: .7rem; }
   .section--message .panel { padding: 2.5rem 1.35rem; }
   .couple { gap: .8rem; }
+  .couple { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .35rem; }
   .couple__person { padding-inline: .15rem; }
+  .couple__person--groom, .couple__person--bride { justify-self: stretch; text-align: center; }
+  .couple__person .couple__medallion { width: clamp(64px, 18vw, 80px); height: clamp(80px, 22vw, 100px); margin-inline: auto; }
   .couple__join { width: 2rem; flex: 0 0 2rem; }
   .couple__join-ring { width: 2rem; height: 2rem; }
   .details { gap: 0; }
@@ -306,6 +311,25 @@ body {
   .location { width: 100%; gap: 1.4rem; }
   .location__visual { width: 100%; min-height: 0; aspect-ratio: 5 / 4; }
   .location__region { max-width: 100%; text-wrap: balance; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 899px) {
+  .opening__arch,
+  .hero__arch {
+    display: none;
+  }
+
+  .hero__frame {
+    border: 1px solid rgba(213, 197, 165, .65);
+  }
+
+  .hero__frame::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(213, 197, 165, .42);
+    pointer-events: none;
+  }
 }
 
 @media (min-width: 768px) {
